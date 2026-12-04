@@ -1,270 +1,315 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Tommy Sugiarto, Ph.D. • Portfolio</title>
   <meta name="description" content="Biomechanics • Artificial Intelligence • Biomedical Signal Processing • Computer Vision • Dynamic Vision Sensors" />
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="icon" href="data:,">
+  <meta name="theme-color" content="#f4f3ef" />
+  <meta property="og:title" content="Tommy Sugiarto, Ph.D." />
+  <meta property="og:description" content="Biomechanics • Artificial Intelligence • Biomedical Signal Processing • Computer Vision • Dynamic Vision Sensors" />
+  <meta property="og:image" content="assets/profile.jpeg" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23111113'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='%23fff' text-anchor='middle'%3ETS%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/site.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <img class="avatar" src="assets/profile.jpeg" alt="Tommy Sugiarto headshot" />
-      <h1>Tommy Sugiarto, Ph.D.</h1>
-      <p class="tagline">Biomechanics • Artificial Intelligence • Biomedical Signal Processing • Computer Vision • Dynamic Vision Sensors</p>
-      <p class="muted">Hsinchu City, Taiwan</p>
-      <nav class="links">
-        <a href="consulting-id.html">Jasa Konsultasi</a>
-        <a href="consulting.html">Consulting Services</a>
-        <a href="https://tw.linkedin.com/in/tommy-sugiarto-65a32ab9" aria-label="LinkedIn">LinkedIn</a>
-        <a href="https://www.researchgate.net/profile/Tommy-Sugiarto?ev=hdr_xprf" aria-label="ResearchGate">ResearchGate</a>
-        <a href="https://scholar.google.com/citations?user=oPSq5PQAAAAJ&hl=en" aria-label="Google Scholar">Scholar</a>
-        <a href="mailto:tommysugiarto@itri.org.tw" aria-label="Email">tommysugiarto@itri.org.tw</a>
-        <a href="mailto:tommysugiarto70@gmail.com" aria-label="Email Alt">Alt email</a>
-      </nav>
-    </div>
-  </header>
+  <div class="progress" aria-hidden="true"></div>
 
-<main class="container">
-  <!-- About -->
-  <section id="about">
-    <h2 class="section-title">
-      <!-- person-circle icon -->
-      <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.42 0-8 2.239-8 5v1h16v-1c0-2.761-3.58-5-8-5Z"/>
-      </svg>
-      About
-    </h2>
-    <p>With over seven years of experience as an engineer at the Industrial Technology Research Institute (ITRI), Taiwan, I have developed and applied artificial intelligence and computer vision techniques to various projects, ranging from biomedical to aerospace domains. 
-      My work includes several years of hands-on experience with Dynamic Vision Sensors (DVS), advancing their application in ultra-high-speed object detection for challenging real-world scenarios.</p>
-  </section>
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#top">TS</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a class="hide-sm" href="#experience">Experience</a>
+    <a class="hide-sm" href="#publications">Publications</a>
+    <a class="hide-sm" href="#awards">Awards</a>
+    <a class="cta" href="consulting.html">Consulting</a>
+  </nav>
 
-  <!-- Education -->
-  <section id="education">
-    <h2 class="section-title">
-      <!-- graduation-cap icon -->
-      <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12 3 1 8l11 5 9-4.091V17h2V8z"/><path d="M7 12v4.5a5 5 0 0 0 10 0V12l-5 2.273z"/>
-      </svg>
-      Education
-    </h2>
-    <ul class="edu">
-      <li>
-        <div class="org">
-          <img class="org-logo" src="assets/ntust.png" alt="NTUST logo">
-          <div>
-            <strong>Ph.D., Biomedical Engineering</strong> — National Taiwan University of Science and Technology
-            · <time>2018–2025</time>
+  <main id="top">
+
+    <!-- ===== Hero ===== -->
+    <section class="hero">
+      <canvas id="events" aria-hidden="true"></canvas>
+      <div class="wrap hero-grid">
+        <div>
+          <div class="hero-kicker" data-reveal style="--d:100"><span class="pulse"></span> Hsinchu City, Taiwan</div>
+          <h1 class="h-xl">
+            <span class="line"><span style="--d:150">Tommy</span></span>
+            <span class="line"><span style="--d:260">Sugiarto, <span class="serif">Ph.D.</span></span></span>
+          </h1>
+          <ul class="hero-tags" data-reveal style="--d:450">
+            <li>Biomechanics</li>
+            <li>Artificial Intelligence</li>
+            <li>Biomedical Signal Processing</li>
+            <li>Computer Vision</li>
+            <li>Dynamic Vision Sensors</li>
+          </ul>
+          <div class="hero-actions" data-reveal style="--d:560">
+            <a class="btn btn-solid" href="#projects">See my work
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#contact">Get in touch</a>
           </div>
         </div>
-      </li>
-      <li>
-        <div class="org">
-          <img class="org-logo" src="assets/ntust.png" alt="NTUST logo">
-          <div>
-            <strong>M.Sc., Biomedical Engineering</strong> — National Taiwan University of Science and Technology
-            · <time>2016–2018</time>
+        <figure class="hero-photo" style="margin:0">
+          <img src="assets/profile.jpeg" alt="Tommy Sugiarto headshot" width="1122" height="898" fetchpriority="high" />
+          <figcaption class="photo-badge">
+            <div><strong>Engineer at ITRI</strong><span>AI &amp; computer vision, 7+ years</span></div>
+            <div style="text-align:right"><strong>Ph.D.</strong><span>Biomedical Eng.</span></div>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="scroll-cue" aria-hidden="true">Scroll<i></i></div>
+    </section>
+
+    <!-- ===== Marquee ===== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-row">
+        <span>Biomechanics</span><i class="dot"></i><span>Artificial Intelligence</span><i class="dot"></i><span>Signal Processing</span><i class="dot"></i><span>Computer Vision</span><i class="dot"></i><span>Dynamic Vision Sensors</span><i class="dot"></i>
+        <span>Biomechanics</span><i class="dot"></i><span>Artificial Intelligence</span><i class="dot"></i><span>Signal Processing</span><i class="dot"></i><span>Computer Vision</span><i class="dot"></i><span>Dynamic Vision Sensors</span><i class="dot"></i>
+        <span>Biomechanics</span><i class="dot"></i><span>Artificial Intelligence</span><i class="dot"></i><span>Signal Processing</span><i class="dot"></i><span>Computer Vision</span><i class="dot"></i><span>Dynamic Vision Sensors</span><i class="dot"></i>
+      </div>
+    </div>
+
+    <!-- ===== About ===== -->
+    <section id="about" class="section">
+      <div class="wrap">
+        <div class="about-grid">
+          <p class="eyebrow">About</p>
+          <p class="statement">With over seven years of experience as an engineer at the Industrial Technology Research Institute (ITRI), Taiwan, I have developed and applied artificial intelligence and computer vision techniques to various projects, ranging from biomedical to aerospace domains. My work includes several years of hands-on experience with Dynamic Vision Sensors (DVS), advancing their application in ultra-high-speed object detection for challenging real-world scenarios.</p>
+        </div>
+        <div class="stats">
+          <div class="stat" data-reveal><b>7+</b><span>Years at ITRI building AI &amp; vision systems</span></div>
+          <div class="stat" data-reveal style="--d:120"><b data-pub-count>27</b><span>Publications on Google Scholar</span></div>
+          <div class="stat" data-reveal style="--d:240"><b>3</b><span>Countries of research: Taiwan, Germany, Indonesia</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Projects ===== -->
+    <section id="projects" class="section projects is-dark">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>Selected projects</p>
+        <h2 class="h-lg">
+          <span class="line"><span>Where motion, sensing</span></span>
+          <span class="line"><span style="--d:100">and <span class="serif">intelligence</span> meet.</span></span>
+        </h2>
+
+        <div class="stack">
+          <article class="stack-card" style="--i:0">
+            <div class="stack-copy">
+              <span class="stack-num">01</span>
+              <h3>Biomechanics, Human Motion Analysis, and AI-Based Biomechanical Variable Prediction</h3>
+              <p>Biomechanics and AI-Driven Motion Analysis: Experienced in biomechanical analysis using motion capture systems and wearable sensors, combined with advanced AI models to predict key biomechanical variables. This integration supports detailed movement assessment, performance monitoring, and injury risk evaluation, bridging human motion science with intelligent predictive systems.</p>
+              <ul class="chips"><li>Motion capture</li><li>Wearable sensors</li><li>Deep learning</li><li>Injury risk</li></ul>
+            </div>
+            <div class="stack-visual" data-visual="gait"></div>
+          </article>
+
+          <article class="stack-card" style="--i:1">
+            <div class="stack-copy">
+              <span class="stack-num">02</span>
+              <h3>Dynamic Vision Sensors</h3>
+              <p>Event-camera pipeline for ultra-fast objects and stereo fusion, leveraging Dynamic Vision Sensors (DVS) for ultra-high-speed object detection, real-time object avoidance, and precision capture.</p>
+              <p>Developed and applied various event-data processing methods that highlight the advantages of DVS technology, including microsecond-level temporal resolution for extreme speeds and high dynamic range performance in challenging lighting conditions.</p>
+              <ul class="chips"><li>Event cameras</li><li>Stereo fusion</li><li>Object avoidance</li><li>Embedded</li></ul>
+            </div>
+            <div class="stack-visual" data-visual="dvs"></div>
+          </article>
+
+          <article class="stack-card" style="--i:2">
+            <div class="stack-copy">
+              <span class="stack-num">03</span>
+              <h3>Exercise and Physiology in Isolated, Confined, and Extreme Environments</h3>
+              <p>Multidisciplinary collaboration with Hydronaut and Czech Technical University (CTU) to design and implement a comprehensive monitoring system for physiological parameters during exercise in Isolated, Confined, and Extreme (ICE) environments.</p>
+              <p>This work, conducted under the Czech Delta-2 project, integrates sensing technologies, data analytics, and human factors research to support analog space mission applications, enabling real-time assessment and optimization of crew health and performance.</p>
+              <ul class="chips"><li>Hydronaut</li><li>CTU</li><li>Delta-2</li><li>Analog missions</li></ul>
+            </div>
+            <div class="stack-visual" data-visual="orbit"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Experience ===== -->
+    <section id="experience" class="section">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>Experience</p>
+        <h2 class="h-lg">
+          <span class="line"><span>From satellites</span></span>
+          <span class="line"><span style="--d:100">to <span class="serif">human motion.</span></span></span>
+        </h2>
+
+        <div class="timeline">
+          <span class="timeline-fill" aria-hidden="true"></span>
+
+          <article class="job" data-reveal="left">
+            <div class="job-head">
+              <h3>Engineer, Embedded System and SoC Technology</h3>
+              <time>Apr 2018 – Present</time>
+            </div>
+            <div class="org-line">
+              <span class="logo-chip"><img src="assets/itri.png" alt="ITRI logo" loading="lazy" /></span>
+              <span>Industrial Technology Research Institute (ITRI, Taiwan)</span>
+            </div>
+            <ul>
+              <li>Human pose estimation, action recognition, object detection, and time‑series modeling.</li>
+              <li>Optimized AI models for low‑power and embedded systems.</li>
+              <li>R&amp;D on Dynamic Vision Sensors for ultra‑high‑speed tracking.</li>
+              <li>Automated testing systems for satellite boards, ICs, and systems.</li>
+            </ul>
+          </article>
+
+          <article class="job" data-reveal="left">
+            <div class="job-head">
+              <h3>Visiting Researcher</h3>
+              <time>Feb 2018 – Mar 2018</time>
+            </div>
+            <div class="org-line">
+              <span class="logo-chip"><img src="assets/hsnr.png" alt="Hochschule Niederrhein logo" loading="lazy" /></span>
+              <span>Hochschule Niederrhein, Krefeld, Germany</span>
+            </div>
+            <ul>
+              <li><strong>Collaborated with Professor Edwin Naroska's laboratory at Fakultät Elektrotechnik und Informationstechnik:</strong> Specialized in advancing signal processing techniques for gait analysis and human motion studies.</li>
+            </ul>
+          </article>
+
+          <article class="job" data-reveal="left">
+            <div class="job-head">
+              <h3>Research Assistant</h3>
+              <time>May 2015 – Feb 2016</time>
+            </div>
+            <div class="org-line">
+              <span class="logo-chip"><img src="assets/lapan.png" alt="Indonesian National Institute of Aeronautics and Space logo" loading="lazy" /></span>
+              <span>National Institute of Aeronautics and Space (Indonesia)</span>
+            </div>
+            <ul>
+              <li><strong>SOLAR UAV Engine Ground Test Leadership:</strong> Led and executed comprehensive ground tests for SOLAR UAV engines, ensuring robust performance and adherence to stringent design specifications. Applied a systematic approach to identify and address potential challenges, resulting in enhanced reliability and efficiency.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Education ===== -->
+    <section id="education" class="section" style="padding-top:0">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>Education</p>
+        <div class="edu-grid">
+          <article class="edu-card" data-reveal style="--d:0">
+            <span class="deg">Ph.D.</span>
+            <span class="logo-chip"><img src="assets/ntust.png" alt="NTUST logo" loading="lazy" /></span>
+            <h3>Biomedical Engineering</h3>
+            <p>National Taiwan University of Science and Technology</p>
+            <time class="yr">2018–2025</time>
+          </article>
+          <article class="edu-card" data-reveal style="--d:120">
+            <span class="deg">M.Sc.</span>
+            <span class="logo-chip"><img src="assets/ntust.png" alt="NTUST logo" loading="lazy" /></span>
+            <h3>Biomedical Engineering</h3>
+            <p>National Taiwan University of Science and Technology</p>
+            <time class="yr">2016–2018</time>
+          </article>
+          <article class="edu-card" data-reveal style="--d:240">
+            <span class="deg">B.Sc.</span>
+            <span class="logo-chip"><img src="assets/ui.png" alt="University of Indonesia logo" loading="lazy" /></span>
+            <h3>Physics (Electronics Instrumentation)</h3>
+            <p>University of Indonesia</p>
+            <time class="yr">2010–2014</time>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Publications ===== -->
+    <section id="publications" class="section" style="padding-top:0">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>Publications</p>
+        <h2 class="h-lg">
+          <span class="line"><span>Recent <span class="serif">research.</span></span></span>
+        </h2>
+        <ol id="pub-list" class="pub-list" aria-live="polite">
+          <li class="muted" style="padding:24px 0">Loading publications…</li>
+        </ol>
+        <div class="pub-foot">
+          <span class="muted">Auto‑updated from Google Scholar.</span>
+          <a class="btn btn-ghost" href="https://scholar.google.com/citations?user=oPSq5PQAAAAJ&amp;hl=en" target="_blank" rel="noopener">See more on Google Scholar
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Awards (pinned horizontal scroll) ===== -->
+    <section id="awards" class="is-dark">
+      <div class="awards-pin">
+        <div class="awards-sticky">
+          <div class="wrap awards-head">
+            <div>
+              <p class="eyebrow">Awards and achievements</p>
+              <h2 class="h-lg">
+                <span class="line"><span>Recognition <span class="serif">along the way.</span></span></span>
+              </h2>
+            </div>
+            <span class="awards-count">04 highlights →</span>
+          </div>
+          <div class="awards-track">
+            <article class="award">
+              <span class="logo-chip"><img src="assets/automation2024.png" alt="Automation 2024 logo" loading="lazy" /></span>
+              <h3>Honorable Mention Best Presentation</h3>
+              <p>The 2024 International Conference on Automation Technology (Automation 2024), for presenting preliminary results on physiological measurements during exercise in Isolated, Confined, and Extreme (ICE) conditions.</p>
+              <time>Nov 2024</time>
+            </article>
+            <article class="award">
+              <span class="logo-chip"><img src="assets/intel.png" alt="Intel logo" loading="lazy" /></span>
+              <h3>Intel DevCup Finalist (2022 &amp; 2023)</h3>
+              <p>Reached the finals in two consecutive years of this prestigious Intel innovation competition, with projects focused on AI-driven wearable devices for injury assessment and human performance monitoring.</p>
+              <time>2022 &amp; 2023</time>
+            </article>
+            <article class="award">
+              <span class="logo-chip"><img src="assets/semicon2023.png" alt="SEMICON Taiwan 2023 logo" loading="lazy" /></span>
+              <h3>Showcase Demonstration</h3>
+              <p>Presented high-speed object capture and avoidance using Dynamic Vision Sensors (DVS) integrated with embedded systems at <em>SEMICON Taiwan 2023</em>, highlighting the potential of event-based vision for real-world applications.</p>
+              <time>2023</time>
+            </article>
+            <article class="award">
+              <span class="logo-chip"><img src="assets/itri.png" alt="ITRI logo" loading="lazy" /></span>
+              <h3>ITRI ICL Best International Paper</h3>
+              <time>Aug 2021</time>
+            </article>
           </div>
         </div>
-      </li>
-      <li>
-        <div class="org">
-          <img class="org-logo" src="assets/ui.png" alt="University of Indonesia logo">
-          <div>
-            <strong>B.Sc., Physics (Electronics Instrumentation)</strong> — University of Indonesia
-            · <time>2010–2014</time>
-          </div>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section id="contact" class="section contact">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>Contact</p>
+        <h2 class="h-xl">
+          <span class="line"><span>Let's build</span></span>
+          <span class="line"><span style="--d:100"><a href="mailto:tommysugiarto@itri.org.tw">something <span class="serif">together.</span></a></span></span>
+        </h2>
+        <div class="contact-links" data-reveal style="--d:200">
+          <a href="mailto:tommysugiarto@itri.org.tw">tommysugiarto@itri.org.tw <small>Email</small></a>
+          <a href="mailto:tommysugiarto70@gmail.com">Alt email <small>Gmail</small></a>
+          <a href="https://tw.linkedin.com/in/tommy-sugiarto-65a32ab9" target="_blank" rel="noopener">LinkedIn <small>↗</small></a>
+          <a href="https://www.researchgate.net/profile/Tommy-Sugiarto?ev=hdr_xprf" target="_blank" rel="noopener">ResearchGate <small>↗</small></a>
+          <a href="https://scholar.google.com/citations?user=oPSq5PQAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar <small>↗</small></a>
+          <a href="consulting.html">Consulting Services <small>EN</small></a>
+          <a href="consulting-id.html">Jasa Konsultasi <small>ID</small></a>
         </div>
-      </li>
-    </ul>
-  </section>
-
-  <!-- Projects -->
-  <section id="projects">
-    <h2 class="section-title">
-      <!-- sparkles icon -->
-      <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M5 3l1.5 3L10 7.5 6.5 9 5 12 3.5 9 0 7.5 3.5 6 5 3Zm11 1l2 4 4 2-4 2-2 4-2-4-4-2 4-2 2-4Zm-7 8l1 2 2 1-2 1-1 2-1-2-2-1 2-1 1-2Z"/>
-      </svg>
-      Selected Projects
-    </h2>
-    <article class="card">
-      <h3>Biomechanics, Human Motion Analysis, and AI-Based Biomechanical Variable Prediction</h3>
-      <p>Biomechanics and AI-Driven Motion Analysis: Experienced in biomechanical analysis using motion capture systems and wearable sensors, combined with advanced AI models to predict key biomechanical variables. This integration supports detailed movement assessment, performance monitoring, and injury risk evaluation, bridging human motion science with intelligent predictive systems..</p>
-    </article>
-    <article class="card">
-      <h3>Dynamic Vision Sensors</h3>
-      <p>Event-camera pipeline for ultra-fast objects and stereo fusion, leveraging Dynamic Vision Sensors (DVS) for ultra-high-speed object detection, real-time object avoidance, and precision capture. 
-        Developed and applied various event-data processing methods that highlight the advantages of DVS technology, including microsecond-level temporal resolution for extreme speeds and high dynamic range performance in challenging lighting conditions.</p>
-    </article>
-    <article class="card">
-      <h3>Exercise and Physiology in Isolated, Confined, and Extreme Environments</h3>
-      <p>Multidisciplinary collaboration with Hydronaut and Czech Technical University (CTU) to design and implement a comprehensive monitoring system for physiological parameters during exercise in Isolated, Confined, and Extreme (ICE) environments. 
-        This work, conducted under the Czech Delta-2 project, integrates sensing technologies, data analytics, and human factors research to support analog space mission applications, enabling real-time assessment and optimization of crew health and performance..</p>
-    </article>
-  </section>
-
-  <!-- Experience -->
-  <section id="experience">
-    <h2 class="section-title">
-      <!-- briefcase icon -->
-      <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M9 3h6a2 2 0 0 1 2 2v1h3a2 2 0 0 1 2 2v3H0V8a2 2 0 0 1 2-2h3V5a2 2 0 0 1 2-2Zm1 3V5h4v1Z"/><path d="M24 11v7a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-7h9v1h6v-1z"/>
-      </svg>
-      Experience
-    </h2>
-
-    <article class="card">
-      <h3>Engineer, Embedded System and SoC Technology</h3>
-      <div class="sub org">
-        <img class="org-logo" src="assets/itri.png" alt="ITRI logo">
-        <span>Industrial Technology Research Institute (ITRI, Taiwan) · <time>Apr 2018 – Present</time></span>
       </div>
-      <ul class="bullets">
-        <li>Human pose estimation, action recognition, object detection, and time‑series modeling.</li>
-        <li>Optimized AI models for low‑power and embedded systems.</li>
-        <li>R&amp;D on Dynamic Vision Sensors for ultra‑high‑speed tracking.</li>
-        <li>Automated testing systems for satellite boards, ICs, and systems.</li>
-      </ul>
-    </article>
+      <footer class="wrap footer">
+        <small>© <span data-year>2025</span> Tommy Sugiarto. Built with GitHub Pages.</small>
+        <a href="#top">Back to top ↑</a>
+      </footer>
+    </section>
+  </main>
 
-    <article class="card">
-      <h3>Visiting Researcher</h3>
-      <div class="sub org">
-        <img class="org-logo" src="assets/hsnr.png" alt="Hochschule Niederrhein logo">
-        <span>Hochschule Niederrhein, Krefeld, Germany · <time>Feb 2018 – Mar 2018</time></span>
-      </div>
-      <ul class="bullets">
-        <li><strong>Collaborated with Professor Edwin Naroska's laboratory at Fakultät Elektrotechnik und Informationstechnik :</strong> Specialized in advancing signal processing techniques for gait analysis and human motion studies.</li>
-      </ul>
-    </article>
-
-    <article class="card">
-      <h3>Research Assistant</h3>
-      <div class="sub org">
-        <img class="org-logo" src="assets/lapan.png" alt="Indonesian National Institute of Aeronautics and Space logo">
-        <span>National Institute of Aeronautics and Space (Indonesia) · <time>May 2015 – Feb 2016</time></span>
-      </div>
-      <ul class="bullets">
-        <li><strong>SOLAR UAV Engine Ground Test Leadership:</strong> Led and executed comprehensive ground tests for SOLAR UAV engines, ensuring robust performance and adherence to stringent design specifications. Applied a systematic approach to identify and address potential challenges, resulting in enhanced reliability and efficiency.</li>
-      </ul>
-    </article>
-
-  </section>
-
-  <!-- Publications: moved to just before Awards -->
-  <section id="publications">
-    <h2 class="section-title">
-      <!-- book icon -->
-      <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M3 4a2 2 0 0 1 2-2h13a3 3 0 0 1 3 3v15.5a.5.5 0 0 1-.8.4L18 19H5a2 2 0 0 1-2-2Z"/>
-      </svg>
-      Publications
-    </h2>
-    <p class="muted">Auto‑updated from Google Scholar.</p>
-    <div id="pub-list" class="pubs"></div>
-    <p class="muted">See more on <a href="https://scholar.google.com/citations?user=oPSq5PQAAAAJ&hl=en">Google Scholar</a>.</p>
-  </section>
-
- <!-- Awards -->
-<section id="awards">
-    <h2 class="section-title">
-    <!-- trophy icon -->
-    <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M17 3h-2V2H9v1H7a2 2 0 0 0-2 2v1a4 4 0 0 0 3.4 3.95A5 5 0 0 0 11 14v2H7v2h10v-2h-4v-2a5 5 0 0 0 2.6-4.05A4 4 0 0 0 19 6V5a2 2 0 0 0-2-2Zm-9 4A2 2 0 0 1 6 5h1v2Zm11-2a2 2 0 0 1-2 2V5Z"/>
-    </svg>
-    Awards and Achievements
-  </h2>
-  <article class="card">
-    <div class="award-item">
-      <img class="award-logo" src="assets/automation2024.png" alt="Automation 2024 logo">
-      <div class="award-text">
-        <strong>Honorable Mention Best Presentation</strong> — The 2024 International Conference on Automation Technology (Automation 2024), for presenting preliminary results on physiological measurements during exercise in Isolated, Confined, and Extreme (ICE) conditions. · <time>Nov 2024</time>
-      </div>
-    </div>
-  </article>
-
-  <article class="card">
-    <div class="award-item">
-      <img class="award-logo" src="assets/intel.png" alt="Intel logo">
-      <div class="award-text">
-        <strong>Intel DevCup Finalist (2022 &amp; 2023)</strong> — Reached the finals in two consecutive years of this prestigious Intel innovation competition, with projects focused on AI-driven wearable devices for injury assessment and human performance monitoring.
-      </div>
-    </div>
-  </article>
-
-  <article class="card">
-    <div class="award-item">
-      <img class="award-logo" src="assets/semicon2023.png" alt="SEMICON Taiwan 2023 logo">
-      <div class="award-text">
-        <strong>Showcase Demonstration</strong> — Presented high-speed object capture and avoidance using Dynamic Vision Sensors (DVS) integrated with embedded systems at <em>SEMICON Taiwan 2023</em>, highlighting the potential of event-based vision for real-world applications.
-      </div>
-    </div>
-  </article>
-
-  <article class="card">
-    <div class="award-item">
-      <img class="award-logo" src="assets/itri.png" alt="ITRI logo">
-      <div class="award-text">
-        <strong>ITRI ICL Best International Paper</strong> · <time>Aug 2021</time>
-      </div>
-    </div>
-  </article>
-</section>
-
-  <footer class="site-footer">
-    <div class="container">
-      <small>© <span id="y"></span> Tommy Sugiarto. Built with GitHub Pages.</small>
-    </div>
-  </footer>
-
-  <script>
-    document.getElementById('y').textContent = new Date().getFullYear();
-  </script>
-  
-<script>
-  document.getElementById('y').textContent = new Date().getFullYear();
-
-  async function loadPubs() {
-    const wrap = document.getElementById('pub-list');
-    try {
-      const res = await fetch('publications.json?ts=' + Date.now(), { cache: 'no-store' });
-      if (!res.ok) throw new Error('publications.json not found');
-      const data = await res.json();
-
-      const pubs = Array.isArray(data) ? data : (data.publications || []);
-      if (!pubs.length) {
-        wrap.innerHTML = '<p class="muted">No publications found yet.</p>';
-        return;
-      }
-
-      // Sort newest first
-      pubs.sort((a, b) => (b.year || 0) - (a.year || 0));
-
-      // Keep only latest 7
-      const latest = pubs.slice(0, 7);
-
-      wrap.innerHTML = latest.map(p => {
-        const title = p.title || '';
-        const authors = Array.isArray(p.authors) ? p.authors.join(', ') : (p.authors || '');
-        const venue = p.venue || '';
-        const year = p.year || '';
-        const link = p.url ? `<a href="${p.url}" rel="noopener">Link</a>` : '';
-        return `
-          <div class="pub">
-            <div class="pub-title"><strong>${title}</strong></div>
-            <div class="pub-meta">${authors} · <em>${venue}</em> · <time>${year}</time> ${link}</div>
-          </div>`;
-      }).join('');
-    } catch (e) {
-      console.warn(e);
-      wrap.innerHTML = '<p class="muted">Publications will appear after the first sync.</p>';
-    }
-  }
-  loadPubs();
-</script>
-
+  <script src="assets/js/site.js"></script>
 </body>
 </html>
