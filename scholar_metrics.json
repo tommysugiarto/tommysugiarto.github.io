@@ -1,0 +1,13 @@
+{
+  "updated": "2026-12-07",
+  "since_year": 2021,
+  "citations": { "all": 266, "since": 227 },
+  "h_index": { "all": 5, "since": 5 },
+  "i10_index": { "all": 4, "since": 4 },
+  "cites_per_year": { "2019": 7, "2020": 29, "2021": 25, "2022": 43, "2023": 29, "2024": 48, "2025": 46, "2026": 35 },
+  "top_cited": [
+    { "title": "Multiple-wearable-sensor-based gait classification and analysis in patients with neurological disorders", "citations": 133, "year": 2018, "venue": "Sensors 18 (10), 3397" },
+    { "title": "The design and application of simplified insole-based prototypes with plantar pressure measurement for fast screening of flat-foot", "citations": 47, "year": 2018, "venue": "Sensors 18 (11), 3617" },
+    { "title": "Surface EMG vs. high-density EMG: Tradeoff between performance and usability for head orientation prediction in VR application", "citations": 30, "year": 2021, "venue": "IEEE Access 9, 45418-45427" }
+  ]
+}

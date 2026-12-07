@@ -25,10 +25,38 @@ def setup_proxy():
     except Exception as e:
         print(f"Proxy setup failed: {e}", flush=True)
 
+def build_metrics(filled):
+    """Profile-level metrics shown in the Research impact section."""
+    from datetime import date
+    today = date.today()
+    pubs = filled.get("publications", [])
+    top = sorted(pubs, key=lambda p: p.get("num_citations") or 0, reverse=True)[:3]
+    return {
+        "updated": today.isoformat(),
+        "since_year": today.year - 5,
+        "citations": {"all": filled.get("citedby"), "since": filled.get("citedby5y")},
+        "h_index": {"all": filled.get("hindex"), "since": filled.get("hindex5y")},
+        "i10_index": {"all": filled.get("i10index"), "since": filled.get("i10index5y")},
+        "cites_per_year": {str(y): n for y, n in sorted((filled.get("cites_per_year") or {}).items())},
+        "top_cited": [{
+            "title": (p.get("bib") or {}).get("title"),
+            "citations": p.get("num_citations") or 0,
+            "year": int((p.get("bib") or {}).get("pub_year")) if (p.get("bib") or {}).get("pub_year") else None,
+            "venue": (p.get("bib") or {}).get("citation"),
+        } for p in top],
+    }
+
 def fetch_once():
     """One fetch attempt. Returns list of publications (possibly empty)."""
     author = scholarly.search_author_id(SCHOLAR_ID)
-    filled = scholarly.fill(author, sections=['publications'])
+    filled = scholarly.fill(author, sections=['basics', 'indices', 'counts', 'publications'])
+    try:
+        metrics = build_metrics(filled)
+        if metrics["citations"]["all"] is not None:
+            Path("scholar_metrics.json").write_text(json.dumps(metrics, ensure_ascii=False, indent=2), encoding="utf-8")
+            print("OK: wrote scholar_metrics.json", flush=True)
+    except Exception as e:
+        print(f"Warn: could not build metrics: {e}", flush=True)
     pubs_out = []
     for p in filled.get('publications', [])[:MAX_PUBS]:
         try:
