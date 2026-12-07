@@ -12,7 +12,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23111113'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='%23fff' text-anchor='middle'%3ETS%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/site.css" />
 </head>
 <body>
@@ -54,13 +54,17 @@
             <a class="btn btn-ghost" href="#contact">Get in touch</a>
           </div>
         </div>
-        <figure class="hero-photo" style="margin:0">
-          <img src="assets/profile.jpeg" alt="Tommy Sugiarto headshot" width="1122" height="898" fetchpriority="high" />
-          <figcaption class="photo-badge">
+        <div class="hero-visual">
+          <span class="orbit-ring" aria-hidden="true"></span>
+          <figure class="hero-photo">
+            <img src="assets/profile.jpeg" alt="Tommy Sugiarto headshot" width="1122" height="898" fetchpriority="high" />
+          </figure>
+          <div class="photo-badge" data-reveal style="--d:700">
             <div><strong>Engineer at ITRI</strong><span>AI &amp; computer vision, 7+ years</span></div>
-            <div style="text-align:right"><strong>Ph.D.</strong><span>Biomedical Eng.</span></div>
-          </figcaption>
-        </figure>
+            <i></i>
+            <div><strong>Ph.D.</strong><span>Biomedical Eng.</span></div>
+          </div>
+        </div>
       </div>
       <div class="scroll-cue" aria-hidden="true">Scroll<i></i></div>
     </section>
@@ -106,7 +110,7 @@
               <p>Biomechanics and AI-Driven Motion Analysis: Experienced in biomechanical analysis using motion capture systems and wearable sensors, combined with advanced AI models to predict key biomechanical variables. This integration supports detailed movement assessment, performance monitoring, and injury risk evaluation, bridging human motion science with intelligent predictive systems.</p>
               <ul class="chips"><li>Motion capture</li><li>Wearable sensors</li><li>Deep learning</li><li>Injury risk</li></ul>
             </div>
-            <div class="stack-visual" data-visual="gait"></div>
+            <div class="stack-visual" data-visual="biomech"></div>
           </article>
 
           <article class="stack-card" style="--i:1">
@@ -128,7 +132,7 @@
               <p>This work, conducted under the Czech Delta-2 project, integrates sensing technologies, data analytics, and human factors research to support analog space mission applications, enabling real-time assessment and optimization of crew health and performance.</p>
               <ul class="chips"><li>Hydronaut</li><li>CTU</li><li>Delta-2</li><li>Analog missions</li></ul>
             </div>
-            <div class="stack-visual" data-visual="orbit"></div>
+            <div class="stack-visual" data-visual="ice"></div>
           </article>
         </div>
       </div>
@@ -254,9 +258,21 @@
                 <span class="line"><span>Recognition <span class="serif">along the way.</span></span></span>
               </h2>
             </div>
-            <span class="awards-count">04 highlights →</span>
+            <span class="awards-count">05 highlights →</span>
           </div>
           <div class="awards-track">
+            <article class="award award-feature">
+              <div class="feature-media">
+                <img class="feature-cert" src="assets/futuretech-certificate.jpg" alt="FutureTech Award 2026 certificate for the AI Wearable System for Sports Injury Risk Assessment and Movement Feedback" loading="lazy" width="1400" height="1081" />
+                <img class="feature-photo" src="assets/futuretech-booth.jpg" alt="Tommy Sugiarto holding the FutureTech Award trophy at the project booth" loading="lazy" width="1400" height="1050" />
+              </div>
+              <div class="feature-copy">
+                <span class="feature-tag">★ Featured</span>
+                <h3>FutureTech Award 2026</h3>
+                <p>Award-winning project: <strong>AI Wearable System for Sports Injury Risk Assessment and Movement Feedback</strong>.</p>
+                <time>2026</time>
+              </div>
+            </article>
             <article class="award">
               <span class="logo-chip"><img src="assets/automation2024.png" alt="Automation 2024 logo" loading="lazy" /></span>
               <h3>Honorable Mention Best Presentation</h3>
