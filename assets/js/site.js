@@ -698,6 +698,76 @@
     requestAnimationFrame(frame);
   });
 
+  /* ---------- Research impact (from scholar_metrics.json, updated by GitHub Action) ---------- */
+  var impact = $("#impact-root");
+  if (impact) {
+    var escM = function (s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    };
+    var countUp = function (el, to) {
+      if (reduced || !("IntersectionObserver" in window)) { el.textContent = to; return; }
+      el.textContent = "0";
+      var cio = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return;
+        cio.disconnect();
+        var t0 = performance.now(), dur = 1400;
+        var step = function (now) {
+          var p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(to * e);
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }, { threshold: 0.4 });
+      cio.observe(el);
+    };
+    fetch("scholar_metrics.json?ts=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("scholar_metrics.json not found"); return r.json(); })
+      .then(function (m) {
+        ["citations", "h_index", "i10_index"].forEach(function (k) {
+          var v = m[k] || {};
+          var b = $('[data-metric="' + k + '"]');
+          if (b && typeof v.all === "number") countUp(b, v.all);
+          var sm = $('[data-metric-since="' + k + '"]');
+          if (sm && typeof v.since === "number") sm.textContent = v.since + " since " + (m.since_year || "");
+        });
+        var up = $("#impact-updated");
+        if (up && m.updated) {
+          var d = new Date(m.updated + "T00:00:00");
+          up.textContent = "Updated " + d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+        }
+        var cpy = m.cites_per_year || {};
+        var years = Object.keys(cpy).sort();
+        var max = Math.max.apply(null, years.map(function (y) { return +cpy[y] || 0; }).concat([1]));
+        var bars = $("#cites-bars");
+        if (bars) {
+          bars.innerHTML = years.map(function (y, i) {
+            var v = +cpy[y] || 0;
+            return '<div class="bar' + (v === max ? " is-peak" : "") + '" style="--k:' + i + '" title="' + escM(y) + ": " + v + ' citations">' +
+              "<span>" + v + '</span><i style="--h:' + Math.max(2, (v / max) * 82).toFixed(1) + '%"></i><em>' + escM(y) + "</em></div>";
+          }).join("");
+          bars.setAttribute("aria-label", "Citations per year: " + years.map(function (y) { return y + " " + cpy[y]; }).join(", "));
+        }
+        var top = $("#top-cited");
+        if (top) {
+          top.innerHTML = (m.top_cited || []).map(function (p, i) {
+            return '<li data-reveal style="--d:' + i * 80 + '"><span class="n">' + escM(p.citations) + "<small>citations</small></span>" +
+              '<div><p class="t">' + escM(p.title) + '</p><p class="v">' + escM([p.venue, p.year].filter(Boolean).join(" · ")) + "</p></div></li>";
+          }).join("");
+          var lis = $$("li", top);
+          if ("IntersectionObserver" in window && !reduced) {
+            var tio = new IntersectionObserver(function (es) {
+              es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); tio.unobserve(e.target); } });
+            }, { rootMargin: "0px 0px -8% 0px" });
+            lis.forEach(function (el) { tio.observe(el); });
+          } else { lis.forEach(function (el) { el.classList.add("in"); }); }
+        }
+        setupAwards(); onScroll();
+      })
+      .catch(function (e) { console.warn(e); });
+  }
+
   /* ---------- Publications (from publications.json, updated by GitHub Action) ---------- */
   var pubList = $("#pub-list");
   if (pubList) {
@@ -712,8 +782,7 @@
       .then(function (r) { if (!r.ok) throw new Error("publications.json not found"); return r.json(); })
       .then(function (data) {
         var pubs = Array.isArray(data) ? data : (data.publications || []);
-        var countEl = $("[data-pub-count]");
-        if (countEl && pubs.length) countEl.textContent = pubs.length;
+        if (pubs.length) $$("[data-pub-count]").forEach(function (el) { el.textContent = pubs.length; });
         if (!pubs.length) {
           pubList.innerHTML = '<li class="muted">No publications found yet.</li>';
           return;
