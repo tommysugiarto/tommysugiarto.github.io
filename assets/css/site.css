@@ -138,6 +138,12 @@ body.theme-night .eyebrow, .is-dark .eyebrow { color: var(--night-muted); }
   margin: 0 0 clamp(32px, 5vw, 64px);
 }
 .h-lg .serif { font-size: 1.08em; }
+.h-lg:has(+ .h-sub) { margin-bottom: 20px; }
+.h-sub {
+  max-width: 720px; margin: 0 0 clamp(40px, 6vw, 72px);
+  font-size: clamp(18px, 1.6vw, 22px); line-height: 1.5; color: var(--ink-2);
+}
+body.theme-night .h-sub { color: #c4c6cd; }
 
 /* ---------- Reveal-on-scroll primitives ---------- */
 
