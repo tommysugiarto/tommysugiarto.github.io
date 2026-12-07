@@ -115,7 +115,7 @@
     if (reduced) return;
 
     // Hero parallax
-    if (heroImg && y < vh * 1.5) heroImg.style.setProperty("--py", Math.min(y * 0.06, 28).toFixed(1) + "px");
+    if (heroImg && y < vh * 1.5) heroImg.style.setProperty("--py", Math.min(y * 0.05, 18).toFixed(1) + "px");
 
     // Marquee drifts with scroll, rows in opposite directions
     marquees.forEach(function (row, i) {
@@ -495,108 +495,172 @@
       1.0 * Math.exp(-Math.pow((p - 0.31) / 0.01, 2)) - 0.25 * Math.exp(-Math.pow((p - 0.33) / 0.01, 2)) +
       0.25 * Math.exp(-Math.pow((p - 0.55) / 0.05, 2));
   }
+  function rrect(g, x, y, w, h, r) {
+    g.beginPath();
+    if (g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h);
+  }
   function drawICE(g, w, h, t, st) {
-    // module interior: curved walls + panels
-    g.fillStyle = "rgba(255,255,255,0.03)";
-    g.beginPath(); g.ellipse(w * 0.38, h * 0.5, w * 0.48, h * 0.62, 0, 0, Math.PI * 2); g.fill();
-    g.strokeStyle = V.white(0.08); g.lineWidth = 1;
-    for (var r = 0; r < 4; r++) { g.beginPath(); g.ellipse(w * 0.38, h * 0.5, w * (0.3 + r * 0.06), h * (0.42 + r * 0.07), 0, 0, Math.PI * 2); g.stroke(); }
-    // porthole with Earth limb + drifting stars
-    var wx = w * 0.15, wy = h * 0.24, wr = Math.min(w, h) * 0.12;
-    g.save(); g.beginPath(); g.arc(wx, wy, wr, 0, Math.PI * 2); g.clip();
-    g.fillStyle = "#04050a"; g.fillRect(wx - wr, wy - wr, wr * 2, wr * 2);
-    st.stars = st.stars || Array.from({ length: 24 }, function () { return [Math.random(), Math.random(), Math.random()]; });
+    /* ---- outside: deep space, stars, Earth far below ---- */
+    st.stars = st.stars || Array.from({ length: 70 }, function () { return [Math.random(), Math.random(), Math.random()]; });
     st.stars.forEach(function (sx) {
-      var x = wx - wr + ((sx[0] + t * 0.02 * (0.5 + sx[2])) % 1) * wr * 2;
-      g.fillStyle = V.white(0.4 + sx[2] * 0.5); g.fillRect(x, wy - wr + sx[1] * wr * 2, 1.5, 1.5);
+      var x = ((sx[0] + t * 0.004 * (0.4 + sx[2])) % 1) * w;
+      g.fillStyle = V.white(0.15 + sx[2] * 0.55 * (0.7 + 0.3 * Math.sin(t * 2 + sx[1] * 20)));
+      g.fillRect(x, sx[1] * h, 1.3, 1.3);
     });
-    var eg = g.createRadialGradient(wx - wr * 0.2, wy + wr * 1.9, wr * 0.4, wx, wy + wr * 1.9, wr * 1.5);
-    eg.addColorStop(0, "#3b6fd8"); eg.addColorStop(0.85, "#1b3a8a"); eg.addColorStop(1, "rgba(120,180,255,0.9)");
-    g.fillStyle = eg; g.beginPath(); g.arc(wx, wy + wr * 1.9, wr * 1.45, 0, Math.PI * 2); g.fill();
+    var er = w * 1.4;
+    var eg = g.createRadialGradient(w * 0.5, h + er * 0.82, er * 0.6, w * 0.5, h + er * 0.82, er);
+    eg.addColorStop(0, "#1f4fb8"); eg.addColorStop(0.93, "#173a86"); eg.addColorStop(0.97, "rgba(120,190,255,0.75)"); eg.addColorStop(1, "rgba(120,190,255,0)");
+    g.fillStyle = eg; g.beginPath(); g.arc(w * 0.5, h + er * 0.82, er, 0, Math.PI * 2); g.fill();
+
+    /* ---- station module: hull cutaway ---- */
+    var M = { x: w * 0.06, y: h * 0.2, w: w * 0.88, h: h * 0.54 };
+    var wall = Math.max(8, M.h * 0.05);
+    // solar arrays on a truss above the hull
+    var tx = M.x + M.w * 0.5, ty = M.y - h * 0.08;
+    g.strokeStyle = V.white(0.35); g.lineWidth = 2;
+    seg(g, [tx, M.y], [tx, ty]); seg(g, [M.x + M.w * 0.12, ty], [M.x + M.w * 0.88, ty]);
+    [-1, 1].forEach(function (side) {
+      for (var p = 0; p < 3; p++) {
+        var px = tx + side * (M.w * 0.08 + p * M.w * 0.11) - (side < 0 ? M.w * 0.1 : 0);
+        g.fillStyle = "rgba(60,90,190,0.55)"; g.fillRect(px, ty - h * 0.045, M.w * 0.1, h * 0.09);
+        g.strokeStyle = V.blueA(0.5); g.lineWidth = 1; g.strokeRect(px, ty - h * 0.045, M.w * 0.1, h * 0.09);
+        seg(g, [px + M.w * 0.05, ty - h * 0.045], [px + M.w * 0.05, ty + h * 0.045]);
+      }
+    });
+    // hull shell
+    var hg = g.createLinearGradient(0, M.y, 0, M.y + M.h);
+    hg.addColorStop(0, "#c9ced8"); hg.addColorStop(0.5, "#8d94a3"); hg.addColorStop(1, "#4b505c");
+    g.fillStyle = hg; rrect(g, M.x, M.y, M.w, M.h, M.h * 0.42); g.fill();
+    // interior (cutaway)
+    var I = { x: M.x + wall, y: M.y + wall, w: M.w - wall * 2, h: M.h - wall * 2 };
+    var ig = g.createLinearGradient(0, I.y, 0, I.y + I.h);
+    ig.addColorStop(0, "#1b2030"); ig.addColorStop(1, "#10131c");
+    g.fillStyle = ig; rrect(g, I.x, I.y, I.w, I.h, I.h * 0.4); g.fill();
+    g.save(); rrect(g, I.x, I.y, I.w, I.h, I.h * 0.4); g.clip();
+    // ribs + racks: cramped walls
+    g.strokeStyle = V.white(0.06); g.lineWidth = 1;
+    for (var rx = I.x; rx < I.x + I.w; rx += I.w / 14) seg(g, [rx, I.y], [rx, I.y + I.h]);
+    for (var k = 0; k < 9; k++) {
+      var bx = I.x + I.w * (0.05 + k * 0.1), byTop = I.y + 4, byBot = I.y + I.h - I.h * 0.13;
+      g.fillStyle = "rgba(255,255,255,0.05)";
+      g.fillRect(bx, byTop, I.w * 0.085, I.h * 0.12);
+      g.fillRect(bx, byBot, I.w * 0.085, I.h * 0.12);
+      var blink = (Math.sin(t * (1.5 + k * 0.7) + k) > 0.6);
+      g.fillStyle = blink ? (k % 3 ? "#5fe3a1" : "#ffb84d") : V.white(0.15);
+      g.fillRect(bx + 4, byTop + 4, 3, 3);
+    }
+    // cables along the ceiling
+    g.strokeStyle = "rgba(255,184,77,0.35)"; g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(I.x, I.y + I.h * 0.17);
+    for (var cx2 = 0; cx2 <= I.w; cx2 += I.w / 6) g.quadraticCurveTo(I.x + cx2 - I.w / 12, I.y + I.h * 0.24, I.x + cx2, I.y + I.h * 0.17);
+    g.stroke();
+    // hatch at the left end with warning stripes
+    var hx = I.x + I.w * 0.035, hy = I.y + I.h * 0.28, hw = I.w * 0.05, hh = I.h * 0.44;
+    g.fillStyle = "#2a3040"; rrect(g, hx, hy, hw, hh, 6); g.fill();
+    g.save(); rrect(g, hx, hy, hw, hh, 6); g.clip();
+    g.strokeStyle = "rgba(255,184,77,0.6)"; g.lineWidth = 3;
+    for (var sy = hy - hw; sy < hy + hh; sy += 9) seg(g, [hx, sy + hw], [hx + hw, sy]);
     g.restore();
-    g.strokeStyle = V.white(0.35); g.lineWidth = 4; g.beginPath(); g.arc(wx, wy, wr, 0, Math.PI * 2); g.stroke();
-    // handrail
-    g.strokeStyle = V.white(0.18); g.lineWidth = 3; g.lineCap = "round";
-    seg(g, [w * 0.05, h * 0.5], [w * 0.05, h * 0.78]);
+    // porthole looking at Earth
+    var wx = I.x + I.w * 0.47, wy = I.y + I.h * 0.36, wr = I.h * 0.12;
+    g.save(); g.beginPath(); g.arc(wx, wy, wr, 0, Math.PI * 2); g.clip();
+    g.fillStyle = "#03040a"; g.fillRect(wx - wr, wy - wr, wr * 2, wr * 2);
+    g.fillStyle = "#2a62d0"; g.beginPath(); g.arc(wx + wr * 0.3, wy + wr * 2.1, wr * 1.6, 0, Math.PI * 2); g.fill();
+    g.restore();
+    g.strokeStyle = "#9aa1af"; g.lineWidth = 3; g.beginPath(); g.arc(wx, wy, wr, 0, Math.PI * 2); g.stroke();
 
-    // cycle ergometer
-    var s = Math.min(w / 460, h / 380);
-    var C = [w * 0.4, h * 0.68];             // crank centre
-    var seat = [w * 0.29, h * 0.52];
-    var bar = [w * 0.52, h * 0.44];
-    g.strokeStyle = V.white(0.3); g.lineWidth = 5 * s;
-    seg(g, [seat[0] + 4 * s, seat[1] + 8 * s], [C[0], C[1]]);
-    seg(g, [C[0], C[1]], [bar[0] - 6 * s, bar[1] + 10 * s]);
-    seg(g, [C[0] - 50 * s, h * 0.86], [C[0] + 60 * s, h * 0.86]);
-    seg(g, [C[0], C[1]], [C[0], h * 0.86]);
-    g.fillStyle = V.white(0.3); g.fillRect(seat[0] - 18 * s, seat[1] + 2 * s, 36 * s, 7 * s);
-    g.lineWidth = 2 * s; g.strokeStyle = V.white(0.25);
-    g.beginPath(); g.arc(C[0], C[1], 30 * s, 0, Math.PI * 2); g.stroke();
+    /* ---- crew member on the cycle ergometer ---- */
+    var s = I.h / 260;
+    var floorY = I.y + I.h * 0.86;
+    var C = [I.x + I.w * 0.3, floorY - 46 * s];
+    var seat = [C[0] - 44 * s, C[1] - 52 * s];
+    var bar = [C[0] + 34 * s, C[1] - 70 * s];
+    g.strokeStyle = V.white(0.3); g.lineWidth = 4 * s; g.lineCap = "round";
+    seg(g, [seat[0] + 4 * s, seat[1] + 6 * s], C); seg(g, C, [bar[0] - 4 * s, bar[1] + 6 * s]);
+    seg(g, [C[0] - 44 * s, floorY], [C[0] + 50 * s, floorY]); seg(g, C, [C[0], floorY]);
+    g.fillStyle = V.white(0.35); g.fillRect(seat[0] - 15 * s, seat[1], 30 * s, 6 * s);
+    g.lineWidth = 1.5 * s; g.beginPath(); g.arc(C[0], C[1], 24 * s, 0, Math.PI * 2); g.stroke();
 
-    // rider
-    var th = t * Math.PI * 2 * 0.85, cr = 22 * s;
+    var th = t * Math.PI * 2 * 0.85, cr = 18 * s;
     var hip = [seat[0], seat[1] - 2 * s];
-    var sh = [hip[0] + 34 * s, hip[1] - 72 * s];
-    var head = [sh[0] + 16 * s, sh[1] - 16 * s];
-    var L1 = 54 * s, L2 = 56 * s;
+    var sh = [hip[0] + 26 * s, hip[1] - 62 * s];
+    var head = [sh[0] + 12 * s, sh[1] - 15 * s];
+    var L1 = 46 * s, L2 = 48 * s;
     var pedals = [th, th + Math.PI].map(function (a) { return [C[0] + Math.cos(a) * cr, C[1] + Math.sin(a) * cr]; });
-    g.lineCap = "round"; g.lineJoin = "round";
-    // far leg (dim) then near leg
+    g.lineJoin = "round";
     [1, 0].forEach(function (idx) {
       var P = pedals[idx];
       var knee = ik(hip, P, L2, L1, -1);
-      g.strokeStyle = idx ? V.white(0.35) : V.white(0.9); g.lineWidth = 7 * s;
+      g.strokeStyle = idx ? "rgba(255,255,255,0.35)" : "#e9ecf2"; g.lineWidth = 8 * s;
       seg(g, hip, knee); seg(g, knee, P);
-      if (!idx) st.knee = knee, st.pedal = P;
+      if (!idx) { st.knee = knee; st.pedal = P; }
     });
-    g.strokeStyle = V.white(0.4); g.lineWidth = 2 * s; seg(g, pedals[0], pedals[1]);
-    // torso + arm
-    g.strokeStyle = V.white(0.9); g.lineWidth = 10 * s; seg(g, hip, sh);
-    var elbow = ik(sh, bar, 32 * s, 30 * s, 1);
+    // waist restraint strap (no gravity)
+    g.strokeStyle = "rgba(255,184,77,0.8)"; g.lineWidth = 2 * s;
+    seg(g, [hip[0] - 10 * s, hip[1] + 4 * s], [seat[0] - 18 * s, seat[1] + 20 * s]);
+    seg(g, [hip[0] + 8 * s, hip[1] + 2 * s], [seat[0] + 18 * s, seat[1] + 20 * s]);
+    g.strokeStyle = "#e9ecf2"; g.lineWidth = 11 * s; seg(g, hip, sh);
+    var elbow = ik(sh, bar, 28 * s, 26 * s, 1);
     g.lineWidth = 6 * s; seg(g, sh, elbow); seg(g, elbow, bar);
-    g.fillStyle = V.white(0.9); dot(g, head, 13 * s);
+    g.fillStyle = "#e9ecf2"; dot(g, head, 12 * s);
 
-    // sensors with wires to a logger on the waist
-    var logger = [hip[0] + 8 * s, hip[1] - 18 * s];
-    var ecgPads = [[sh[0] - 10 * s, sh[1] + 18 * s], [sh[0] - 22 * s, sh[1] + 34 * s]];
-    var thigh = st.knee ? [lerp(hip[0], st.knee[0], 0.55), lerp(hip[1], st.knee[1], 0.55) - 4 * s] : hip;
-    var calf = st.knee ? [lerp(st.knee[0], st.pedal[0], 0.4) - 4 * s, lerp(st.knee[1], st.pedal[1], 0.4)] : hip;
-    g.strokeStyle = V.blueA(0.6); g.lineWidth = 1.2;
+    // sensors wired to a logger
+    var logger = [hip[0] + 6 * s, hip[1] - 16 * s];
+    var ecgPads = [[sh[0] - 4 * s, sh[1] + 14 * s], [sh[0] - 12 * s, sh[1] + 30 * s]];
+    var thigh = [lerp(hip[0], st.knee[0], 0.55), lerp(hip[1], st.knee[1], 0.55) - 3 * s];
+    var calf = [lerp(st.knee[0], st.pedal[0], 0.4) - 3 * s, lerp(st.knee[1], st.pedal[1], 0.4)];
+    g.strokeStyle = V.blueA(0.7); g.lineWidth = 1;
     ecgPads.concat([thigh, calf]).forEach(function (p) { seg(g, p, logger); });
-    g.fillStyle = "#1a1d26"; g.strokeStyle = V.blueA(0.9); g.lineWidth = 1.5;
-    g.fillRect(logger[0] - 7 * s, logger[1] - 5 * s, 14 * s, 10 * s); g.strokeRect(logger[0] - 7 * s, logger[1] - 5 * s, 14 * s, 10 * s);
+    g.fillStyle = "#1a1d26"; g.strokeStyle = V.blueA(0.9); g.lineWidth = 1.2;
+    g.fillRect(logger[0] - 6 * s, logger[1] - 4 * s, 12 * s, 8 * s); g.strokeRect(logger[0] - 6 * s, logger[1] - 4 * s, 12 * s, 8 * s);
     var pulse = 0.5 + 0.5 * Math.sin(t * 6);
-    ecgPads.forEach(function (p) { g.fillStyle = V.pink(0.3 * pulse); dot(g, p, 8 * s); g.fillStyle = "#ff7a8a"; dot(g, p, 3.5 * s); });
-    [thigh, calf].forEach(function (p) { g.fillStyle = V.blueA(0.3); dot(g, p, 8 * s); g.fillStyle = V.blue; g.fillRect(p[0] - 5 * s, p[1] - 3 * s, 10 * s, 6 * s); });
+    ecgPads.forEach(function (p) { g.fillStyle = V.pink(0.35 * pulse); dot(g, p, 7 * s); g.fillStyle = "#ff7a8a"; dot(g, p, 3 * s); });
+    [thigh, calf].forEach(function (p) { g.fillStyle = V.blueA(0.3); dot(g, p, 7 * s); g.fillStyle = V.blue; g.fillRect(p[0] - 4 * s, p[1] - 2.5 * s, 8 * s, 5 * s); });
 
-    // biosignal monitor
-    var mx = w * 0.62, mw = w * 0.34, my = h * 0.1, mh = h * 0.62;
-    g.fillStyle = "rgba(10,12,18,0.8)"; g.fillRect(mx, my, mw, mh);
-    g.strokeStyle = V.white(0.14); g.lineWidth = 1; g.strokeRect(mx, my, mw, mh);
+    /* ---- wall-mounted biosignal monitor ---- */
+    var mx = I.x + I.w * 0.58, mw = I.w * 0.34, my = I.y + I.h * 0.2, mh = I.h * 0.56;
+    g.fillStyle = "rgba(6,8,12,0.92)"; rrect(g, mx, my, mw, mh, 8); g.fill();
+    g.strokeStyle = V.white(0.18); g.lineWidth = 1; g.stroke();
     var hr = 112 + Math.round(6 * Math.sin(t * 0.4));
-    label(g, "ECG", mx + 10, my + 18, "#ff7a8a");
-    label(g, hr + " bpm", mx + mw - 10, my + 18, V.white(0.6), "right");
-    label(g, "EMG · vastus lateralis", mx + 10, my + mh * 0.55 + 4, V.blue);
-    // ECG trace
-    g.beginPath(); g.strokeStyle = "#ff7a8a"; g.lineWidth = 1.6;
+    label(g, "ECG", mx + 10, my + 17, "#ff7a8a");
+    label(g, hr + " bpm", mx + mw - 10, my + 17, V.white(0.65), "right");
+    label(g, "EMG", mx + 10, my + mh * 0.56 + 4, V.blue);
+    var tw = mw - 20;
+    g.beginPath(); g.strokeStyle = "#ff7a8a"; g.lineWidth = 1.5;
     var bps = hr / 60;
-    for (var x = 0; x <= mw - 20; x += 1.5) {
-      var tt = t - (mw - 20 - x) / (mw - 20) * 2.2;
-      var y = my + mh * 0.36 - ecg(tt * bps) * mh * 0.2;
+    for (var x = 0; x <= tw; x += 1.5) {
+      var tt = t - (tw - x) / tw * 2.2;
+      var y = my + mh * 0.38 - ecg(tt * bps) * mh * 0.2;
       if (x === 0) g.moveTo(mx + 10 + x, y); else g.lineTo(mx + 10 + x, y);
     }
     g.stroke();
-    // EMG trace: bursts during knee extension of the near leg
     g.beginPath(); g.strokeStyle = V.blue; g.lineWidth = 1;
-    for (var x2 = 0; x2 <= mw - 20; x2 += 1.5) {
-      var t2 = t - (mw - 20 - x2) / (mw - 20) * 2.2;
+    for (var x2 = 0; x2 <= tw; x2 += 1.5) {
+      var t2 = t - (tw - x2) / tw * 2.2;
       var env = Math.pow(Math.max(0, Math.sin(t2 * Math.PI * 2 * 0.85 + 0.6)), 2);
-      var noise = Math.sin(t2 * 917) * Math.sin(t2 * 433 + x2) ;
-      var y2 = my + mh * 0.8 - noise * (2 + env * mh * 0.13);
+      var noise = Math.sin(t2 * 917) * Math.sin(t2 * 433 + x2);
+      var y2 = my + mh * 0.8 - noise * (2 + env * mh * 0.12);
       if (x2 === 0) g.moveTo(mx + 10 + x2, y2); else g.lineTo(mx + 10 + x2, y2);
     }
     g.stroke();
-    chip(g, "Delta-2 analog mission", mx, my + mh + 12);
+    g.restore(); // end interior clip
+
+    // hull rim highlight
+    g.strokeStyle = "rgba(255,255,255,0.35)"; g.lineWidth = 1;
+    rrect(g, M.x + 0.5, M.y + 0.5, M.w - 1, M.h - 1, M.h * 0.42); g.stroke();
+
+    /* ---- ICE readouts under the module ---- */
+    var ry = M.y + M.h + 14;
+    var o2 = (20.6 + 0.2 * Math.sin(t * 0.3)).toFixed(1);
+    var tags = ["Isolated", "Confined", "Extreme", "Cabin O₂ " + o2 + "%"];
+    var cx3 = M.x;
+    g.font = "600 11px Inter, system-ui, sans-serif";
+    tags.forEach(function (tg) {
+      var tw2 = g.measureText(tg).width + 16;
+      if (cx3 + tw2 > w - 6) { cx3 = M.x; ry += 28; }
+      chip(g, tg, cx3, ry);
+      cx3 += tw2 + 6;
+    });
   }
 
   var DRAW = { biomech: drawBiomech, dvs: drawDVS, ice: drawICE };

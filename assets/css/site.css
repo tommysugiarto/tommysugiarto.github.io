@@ -232,43 +232,26 @@ body.theme-night .btn-ghost:hover { background: #f2f2f4; color: var(--night); bo
 
 .hero-visual {
   position: relative; justify-self: center;
-  width: clamp(220px, 24vw, 330px);
+  width: clamp(220px, 24vw, 320px);
   display: flex; flex-direction: column; align-items: center;
 }
-/* Soft halo behind the portrait so the feathered edge melts into the page */
-.hero-visual::before {
-  content: ""; position: absolute; left: 50%; top: 50%; width: 128%; aspect-ratio: 1;
-  transform: translate(-50%, -58%);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(47, 91, 255, 0.14) 0%, rgba(47, 91, 255, 0.05) 45%, transparent 70%);
-  pointer-events: none;
-}
+/* Clean circular portrait with a thin offset ring */
 .hero-photo {
   position: relative; margin: 0;
   width: 100%; aspect-ratio: 1 / 1;
   border-radius: 50%; overflow: hidden;
-  -webkit-mask-image: radial-gradient(circle at 50% 48%, #000 52%, rgba(0,0,0,0.6) 62%, transparent 71%);
-          mask-image: radial-gradient(circle at 50% 48%, #000 52%, rgba(0,0,0,0.6) 62%, transparent 71%);
+  background: #2a3140;
+  box-shadow: 0 0 0 8px var(--paper), 0 0 0 9px var(--line), 0 30px 60px -30px rgba(13, 20, 40, 0.45);
 }
 .hero-photo img {
-  width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%;
-  transform: translate3d(0, var(--py, 0px), 0) scale(1.18);
+  width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%;
+  transform: translate3d(0, var(--py, 0px), 0) scale(1.12);
   will-change: transform;
 }
-.js .hero-photo { opacity: 0; transform: scale(0.86); transition: opacity 1.4s var(--ease) 0.25s, transform 1.6s var(--ease) 0.25s; }
+.js .hero-photo { opacity: 0; transform: scale(0.94); transition: opacity 1.2s var(--ease) 0.2s, transform 1.4s var(--ease) 0.2s; }
 .js .hero-photo.in { opacity: 1; transform: none; }
-.orbit-ring {
-  position: absolute; left: 50%; top: 0; width: 100%; aspect-ratio: 1; transform: translateX(-50%);
-  border-radius: 50%; border: 1px dashed rgba(47, 91, 255, 0.28);
-  animation: spin 40s linear infinite; pointer-events: none;
-}
-.orbit-ring::after {
-  content: ""; position: absolute; top: 14.6%; left: 14.6%; width: 10px; height: 10px; margin: -5px;
-  border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 6px var(--accent-soft);
-}
-@keyframes spin { to { transform: translateX(-50%) rotate(360deg); } }
 .photo-badge {
-  position: relative; margin-top: -18px;
+  position: relative; margin-top: 28px;
   display: flex; align-items: center; gap: 14px;
   padding: 10px 18px; border-radius: 999px;
   background: #fff; border: 1px solid var(--line);
@@ -660,6 +643,6 @@ body.theme-night .btn-ghost:hover { background: #f2f2f4; color: var(--night); bo
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal], .js .line > span, .js .hero-photo { transition: none !important; opacity: 1 !important; transform: none !important; clip-path: none !important; }
   .stack-card { transform: none !important; filter: none !important; }
-  .pulse::after, .scroll-cue i::after, .orbit-ring { animation: none; }
+  .pulse::after, .scroll-cue i::after { animation: none; }
   #events { display: none; }
 }
